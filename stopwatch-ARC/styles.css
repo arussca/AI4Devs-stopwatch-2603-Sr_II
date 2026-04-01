@@ -1,0 +1,381 @@
+/* ============================================================
+   CSS Custom Properties — Design tokens
+   ============================================================ */
+:root {
+  /* Colors */
+  --color-navy:       #1a3550;
+  --color-navy-light: #2a4f6e;
+  --color-green:      #3ecf3e;
+  --color-green-dark: #2daa2d;
+  --color-red:        #e83333;
+  --color-red-dark:   #c02020;
+  --color-cyan-start: #00ccff;
+  --color-cyan-end:   #0088bb;
+  --color-lavender:   #e8e0f4;
+  --color-salmon:     #ffb0b0;
+  --color-white:      #ffffff;
+  --color-black:      #111111;
+  --color-gray-btn:   #9e9e9e;
+  --color-gray-dark:  #707070;
+
+  /* Typography
+     --fs-display scales so that "00:00:00" (8 monospace chars at ~0.65 em each)
+     always fits the available width (viewport - 64px of total horizontal padding).
+     Clamped between a readable minimum and a comfortable maximum. */
+  --font-display: 'Courier New', Courier, monospace;
+  --font-ui:      Arial, Helvetica, sans-serif;
+  --fs-display:   clamp(2rem, calc((100vw - 64px) / 5.5), 4.5rem);
+  --fs-ms:        clamp(1rem, 3.5vw, 1.8rem);
+  --fs-btn:       clamp(0.9rem, 3vw, 1.15rem);
+  --fs-menu-title: clamp(1rem, 4vw, 1.4rem);
+  --fs-header:    clamp(0.7rem, 2vw, 0.9rem);
+
+  /* Layout */
+  --header-height: clamp(32px, 5vh, 48px);
+  --footer-height: clamp(40px, 6vh, 56px);
+  --display-radius: 16px;
+  --btn-radius:     10px;
+  --display-border: 3px solid var(--color-black);
+
+  /* Spacing */
+  --gap-sm:  8px;
+  --gap-md:  16px;
+  --gap-lg:  24px;
+  /* Content-area horizontal padding: 16px on small screens, grows on wide
+     screens to constrain the content column to ≤ 528px wide. */
+  --content-pad-x: max(var(--gap-md), calc(50vw - 264px));
+}
+
+/* ============================================================
+   Reset
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-ui);
+  background-color: #d8d8d8;
+  color: var(--color-black);
+  user-select: none;
+}
+
+body {
+  display: flex;
+}
+
+/* ============================================================
+   App Shell — fills the full viewport
+   ============================================================ */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport height on mobile browsers */
+  background-color: #f0f0f0;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.app-header {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-header);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+  padding: 0 var(--gap-md);
+  text-align: center;
+}
+
+/* ============================================================
+   Main Content Area
+   ============================================================ */
+.app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding: clamp(var(--gap-md), 4vh, var(--gap-lg)) var(--content-pad-x);
+  gap: clamp(var(--gap-md), 3vh, var(--gap-lg));
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.app-footer {
+  background-color: var(--color-navy);
+  height: var(--footer-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--gap-md);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Back Button (inside footer)
+   ============================================================ */
+.btn-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #4478aa;
+  color: var(--color-white);
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-back:hover {
+  background-color: #5590c8;
+}
+
+.btn-back__arrow {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ============================================================
+   Main Menu
+   ============================================================ */
+.main-menu {
+  display: flex;
+  width: 100%;
+  gap: 0;
+}
+
+.main-menu__option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-md);
+  padding: clamp(var(--gap-lg), 8vh, 56px) var(--gap-md);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition: background-color 0.15s;
+}
+
+.main-menu__option:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.main-menu__option:first-child {
+  border-right: 1px solid #ccc;
+}
+
+.main-menu__title {
+  font-size: var(--fs-menu-title);
+  font-weight: bold;
+  color: var(--color-black);
+}
+
+/* Arrow icons */
+.arrow-icon {
+  width: clamp(64px, 16vw, 96px);
+  height: clamp(64px, 16vw, 96px);
+  border-radius: 50%;
+  border: 3px solid var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  box-shadow: inset 0 2px 6px rgba(255,255,255,0.3), 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.arrow-icon--up {
+  background: radial-gradient(circle at 40% 40%, #88ee88, var(--color-green));
+  color: var(--color-white);
+}
+
+.arrow-icon--down {
+  background: radial-gradient(circle at 40% 40%, #ff8888, var(--color-red));
+  color: var(--color-white);
+}
+
+/* ============================================================
+   Time Display
+   ============================================================ */
+.time-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: var(--color-lavender);
+  border: var(--display-border);
+  border-radius: var(--display-radius);
+  /* Horizontal padding kept equal on both sides and tight so the font-size
+     formula (which subtracts 64px total: 2×16px here + 2×16px in app-content)
+     remains accurate. */
+  padding: var(--gap-md) var(--gap-md);
+  width: 100%;
+  min-height: clamp(80px, 18vh, 130px);
+  position: relative;
+  transition: background-color 0.3s;
+}
+
+.time-display__hms {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--color-black);
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.time-display__ms {
+  font-family: var(--font-display);
+  font-size: var(--fs-ms);
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: var(--color-black);
+  margin-top: 4px;
+  align-self: flex-end;
+  padding-right: 4px;
+}
+
+/* Finished blink animation */
+@keyframes blink-finished {
+  0%, 49% { background-color: var(--color-salmon); }
+  50%, 100% { background-color: transparent; }
+}
+
+.time-display--finished {
+  animation: blink-finished 0.8s step-end infinite;
+}
+
+/* ============================================================
+   Action Buttons (Start / Pause / Continue / Clear)
+   ============================================================ */
+.btn-row {
+  display: flex;
+  gap: var(--gap-md);
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-action {
+  flex: 1;
+  padding: clamp(10px, 2.5vh, 16px) var(--gap-md);
+  border: none;
+  border-radius: var(--btn-radius);
+  font-size: var(--fs-btn);
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+}
+
+.btn-action:hover {
+  filter: brightness(1.1);
+}
+
+.btn-action:active {
+  transform: scale(0.96);
+  filter: brightness(0.95);
+}
+
+.btn-action--start,
+.btn-action--pause {
+  background-color: var(--color-green);
+  color: var(--color-white);
+  border-bottom: 3px solid var(--color-green-dark);
+}
+
+.btn-action--continue {
+  background: linear-gradient(135deg, var(--color-cyan-start), var(--color-cyan-end));
+  color: var(--color-white);
+  border-bottom: 3px solid #006699;
+}
+
+.btn-action--clear {
+  background-color: var(--color-red);
+  color: var(--color-white);
+  border-bottom: 3px solid var(--color-red-dark);
+}
+
+/* Single button (Finished state) — right-aligned */
+.btn-row--single {
+  justify-content: flex-end;
+}
+
+.btn-row--single .btn-action {
+  flex: 0 0 48%;
+}
+
+/* ============================================================
+   Countdown Numeric Keypad
+   ============================================================ */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(4px, 1.5vw, var(--gap-sm));
+  width: 100%;
+}
+
+.btn-keypad {
+  padding: clamp(8px, 2vh, 12px) 0;
+  border: none;
+  border-radius: var(--btn-radius);
+  font-size: clamp(0.8rem, 3vw, 1.1rem);
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-keypad:hover {
+  filter: brightness(1.1);
+}
+
+.btn-keypad:active {
+  transform: scale(0.94);
+}
+
+.btn-keypad--digit {
+  background-color: var(--color-green);
+  color: var(--color-white);
+  border-bottom: 2px solid var(--color-green-dark);
+}
+
+.btn-keypad--set {
+  background-color: var(--color-green);
+  color: var(--color-white);
+  border-bottom: 2px solid var(--color-green-dark);
+  font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+}
+
+.btn-keypad--clear {
+  background-color: var(--color-gray-btn);
+  color: var(--color-white);
+  border-bottom: 2px solid var(--color-gray-dark);
+  font-size: clamp(0.7rem, 2.5vw, 0.95rem);
+}
+
+/* ============================================================
+   Utility — hidden element
+   ============================================================ */
+.hidden {
+  display: none !important;
+}
